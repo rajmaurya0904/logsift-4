@@ -20,7 +20,11 @@ pip install -e ".[dev]"
 
 ## How it works
 
-<!-- 3-6 bullets: what it checks, computes or produces. -->
+- Streams log lines from a file or stdin to keep memory usage low.
+- Sanitizes each entry by stripping timestamps, UUIDs, file paths, and other volatile tokens.
+- Generates a local embedding for the cleaned message with a bundled lightweight transformer model.
+- Incrementally clusters embeddings using hierarchical agglomerative clustering with a cosine distance threshold.
+- Outputs a JSON report containing clusters, a representative log message per cluster, and occurrence counts.
 
 ## Limitations
 
